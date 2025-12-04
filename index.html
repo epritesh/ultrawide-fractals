@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Ultrawide Mandelbrot + Julia Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="hud">
+    <div class="group">
+      <strong>Ultrawide Fractals</strong>
+      <span id="focusLabel" class="mono">Focus: Mandelbrot</span>
+    </div>
+
+    <div class="group">
+      <label>Iterations <input id="iter" type="range" min="50" max="4000" step="10" value="700"></label>
+      <label>Zoom speed <input id="zoomSpeed" type="range" min="0.2" max="6" step="0.1" value="1.6"></label>
+      <label>Render scale <input id="scale" type="range" min="0.7" max="2" step="0.05" value="1.0"></label>
+    </div>
+
+    <div class="group">
+      <label>Julia Cx <input id="cx" type="range" min="-1.25" max="1.25" step="0.0005" value="-0.701"></label>
+      <label>Julia Cy <input id="cy" type="range" min="-1.25" max="1.25" step="0.0005" value="0.27015"></label>
+    </div>
+
+    <div class="group">
+      <label>Palette
+        <select id="palette">
+          <option value="cos">Cosine</option>
+          <option value="twilight">Twilight</option>
+          <option value="fire">Fire</option>
+          <option value="ice">Ice</option>
+          <option value="mono">Monochrome</option>
+        </select>
+      </label>
+
+      <button id="resetBtn">Reset</button>
+      <button id="shotBtn">Save PNG</button>
+      <button id="fsBtn">Fullscreen</button>
+    </div>
+  </div>
+
+  <div id="help">
+    <div><strong>Controls</strong></div>
+    <div>Mouse: drag pan • wheel zoom-to-cursor • dbl-click side focus</div>
+    <div>Keys: F fullscreen • R reset • S save • P palette</div>
+    <div>Bookmarks: 1–4 save • Shift+1–4 load (per side)</div>
+  </div>
+
+  <div id="info">
+    <div>FPS: <span id="fps">–</span></div>
+    <div>Zoom M/J: <span id="zoom">0 / 0</span></div>
+  </div>
+
+  <script src="shaders.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
